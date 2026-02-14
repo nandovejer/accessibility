@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Acme Studio — Welcome</title>
+
+    <style>
+        /* Looks "clean", but accessibility suffers. Intentionally flawed. */
+
+        :root {
+            --bg: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --brand: #2563eb;
+            --card: #f9fafb;
+            --danger: #b91c1c;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Intentionally bad: removes focus visibility globally */
+        *:focus {
+            outline: 0;
+        }
+
+        a {
+            color: var(--brand);
+            text-decoration: none;
+        }
+
+        /* no underline */
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        /* Logo is informative, but alt is intentionally missing in HTML */
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #60a5fa, #34d399);
+            display: inline-block;
+        }
+
+        nav a {
+            margin-right: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn.primary {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        /* Fake "skip link": visually hidden in a fragile way + points to wrong id */
+        .skip {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .hero {
+            padding: 26px 0 18px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .kicker {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 34px;
+            line-height: 1.1;
+            margin: 10px 0 10px;
+        }
+
+        /* Intentionally odd heading structure will be in HTML */
+        h2 {
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        h4 {
+            font-size: 14px;
+            margin: 10px 0 6px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 16px 0 24px;
+        }
+
+        .feature {
+            min-height: 120px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        /* Intentionally bad: visual order differs from DOM order */
+        .reorder {
+            display: flex;
+            gap: 12px;
+            flex-direction: row-reverse;
+        }
+
+        .reorder>div {
+            flex: 1;
+        }
+
+        /* Contact form */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font: inherit;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .required-note {
+            color: var(--danger);
+            font-size: 13px;
+        }
+
+        /* required only by color */
+        .error {
+            color: var(--danger);
+            font-size: 12px;
+        }
+
+        /* errors not associated programmatically */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 0;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Cookie banner intentionally causes CLS when it appears late */
+        .cookie {
+            position: fixed;
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            background: #111827;
+            color: #fff;
+            border-radius: 16px;
+            padding: 14px;
+            display: none;
+            /* shown late */
+            z-index: 50;
+        }
+
+        .cookie a {
+            color: #93c5fd;
+        }
+
+        .cookie .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cookie button {
+            background: #fff;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Loading overlay (visual only) */
+        .loading {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.92);
+            display: grid;
+            place-items: center;
+            z-index: 100;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .skeleton {
+            height: 12px;
+            background: linear-gradient(90deg, #eee, #f6f6f6, #eee);
+            background-size: 200% 100%;
+            animation: shimmer 1.1s infinite linear;
+            border-radius: 10px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Intentionally bad: motion without reduced-motion support */
+        .toast {
+            position: fixed;
+            top: 72px;
+            right: 16px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-12px);
+            opacity: 0;
+            transition: all 600ms ease;
+            z-index: 20;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Intentionally fragile skip link + wrong target -->
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- Fake "slow loading" overlay -->
+    <div class="loading" id="loadingOverlay" aria-hidden="true">
+        Loading experience…
+    </div>
+
+    <!-- Intentionally misused live region (non-critical) -->
+    <div class="toast" id="toast" aria-live="assertive">
+        Tip: Use DevTools → Accessibility Tree ✨
+    </div>
+
+    <header role="banner">
+        <div class="container">
+            <div class="topbar">
+                <div class="brand">
+                    <!-- Intentionally missing alt attribute -->
+                    <span class="brand-badge"></span>
+                    <span>Acme Studio</span>
+                </div>
+
+                <nav aria-label="Primary">
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#contact" target="_blank" title="Opens in a new tab">Contact</a>
+                </nav>
+
+                <div class="actions">
+                    <!-- Icon-only button with empty accessible name -->
+                    <button class="icon-btn" aria-label="" id="searchBtn">🔎</button>
+
+                    <!-- Positive tabindex breaks natural order -->
+                    <button class="btn primary" tabindex="2" id="openModalBtn">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN has no real landmark label; id doesn't match skip link target -->
+    <main class="container" id="main">
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="card">
+                    <span class="kicker">Modern, fast, user-friendly</span>
+
+                    <!-- Intentionally wrong heading order: h1 then h4 (skips h2/h3) -->
+                    <h1>Welcome to Acme Studio</h1>
+                    <h4 class="muted">Design & delivery that looks polished.</h4>
+
+                    <p class="muted">
+                        Everything appears fine at first glance… but try analyzing this page for accessibility and
+                        you’ll find plenty of issues.
+                        <a href="#features">Learn more</a>
+                    </p>
+
+                    <!-- Div that looks like a button (no keyboard support) -->
+                    <div class="btn" onclick="alert('Clicked with mouse. Keyboard users struggle here.')">
+                        Explore demos
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <div class="skeleton" style="width: 75%;"></div>
+                        <div class="skeleton" style="width: 55%; margin-top: 8px;"></div>
+                        <div class="skeleton" style="width: 65%; margin-top: 8px;"></div>
+                    </div>
+                </div>
+
+                <div class="card" id="heroMediaSlot">
+                    <h2>Highlights</h2>
+                    <p class="muted">
+                        This media loads late and has no reserved space — perfect for causing CLS.
+                    </p>
+                    <!-- Intentionally empty area; JS will inject an image later WITHOUT width/height -->
+                </div>
+            </div>
+
+            <div class="grid" id="features">
+                <div class="card feature">
+                    <!-- Heading as a div (role heading used inconsistently elsewhere) -->
+                    <div class="tag" role="heading" aria-level="2">Keyboard-friendly</div>
+                    <p class="muted">“Looks” okay, but focus indicators are removed.</p>
+                    <a href="#">Read more</a>
+                </div>
+
+                <div class="card feature">
+                    <div class="tag">Screen reader ready</div>
+                    <p class="muted">Try the Accessibility Tree and computed names.</p>
+                    <a href="#">Read more</a>
+                </div>
+
+                <div class="card feature">
+                    <div class="tag">Forms included</div>
+                    <p class="muted">Some labels are missing or mismatched on purpose.</p>
+                    <a href="#">Read more</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="pricing">
+            <h2>Pricing</h2>
+
+            <!-- Table looks fine visually, but is semantically wrong (no th/caption/scope) -->
+            <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-color: var(--border);">
+                <tr>
+                    <td>Plan</td>
+                    <td>Price</td>
+                    <td>Support</td>
+                </tr>
+                <tr>
+                    <td>Starter</td>
+                    <td>$9</td>
+                    <td>Email</td>
+                </tr>
+                <tr>
+                    <td>Pro</td>
+                    <td>$19</td>
+                    <td>Chat</td>
+                </tr>
+            </table>
+
+            <p class="muted" style="margin-top:12px;">
+                Quick link: <a href="#">Click here</a>
+            </p>
+        </section>
+
+        <section class="card reorder" style="margin-top:14px;">
+            <!-- Visual order is reversed compared to DOM -->
+            <div>
+                <h2>Section A</h2>
+                <p class="muted">Tab order can feel “weird” here.</p>
+                <a href="#">More info</a>
+            </div>
+            <div>
+                <h2>Section B</h2>
+                <p class="muted">Looks fine, but reading order may not match visuals.</p>
+                <a href="#">More info</a>
+            </div>
+        </section>
+
+        <section class="card" style="margin-top:14px;" id="contact">
+            <h2>Contact Us</h2>
+
+            <p class="required-note">
+                Fields in red are required.
+            </p>
+
+            <!-- CONTACT FORM (intentionally flawed) -->
+            <form action="#" method="post" autocomplete="off">
+                <div class="form-row">
+                    <div class="field">
+                        <!-- label for mismatch (for="name" but input id="fullName") -->
+                        <label for="name">Full name</label>
+                        <input id="fullName" name="name" placeholder="Your full name" />
+                    </div>
+
+                    <div class="field">
+                        <!-- Input has no label, placeholder-only -->
+                        <input id="email" name="email" type="text" placeholder="Email *"
+                            style="border:2px solid red;" />
+                        <div class="error">Please enter a valid email.</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="topic">Topic</label>
+                    <!-- Select without an accessible relationship explanation; first option not meaningful -->
+                    <select id="topic" name="topic">
+                        <option>Select one</option>
+                        <option>Support</option>
+                        <option>Sales</option>
+                        <option>Partnership</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <!-- Missing label for textarea -->
+                    <textarea id="message" name="message" placeholder="Message (required)"
+                        style="border:2px solid red;"></textarea>
+                    <div class="error">Message is required.</div>
+                </div>
+
+                <!-- Checkbox not associated with a label element -->
+                <div style="margin: 10px 0;">
+                    <input type="checkbox" id="agree" />
+                    I agree to the privacy policy
+                </div>
+
+                <!-- Disabled primary action (and tabindex positive elsewhere already) -->
+                <button class="btn primary" disabled tabindex="3">Send message</button>
+
+                <!-- Fake checkbox with invalid aria -->
+                <div class="btn" role="checkbox" tabindex="0" aria-checked="maybe"
+                    onclick="this.textContent='Subscribed (mouse only)';">
+                    Subscribe to updates
+                </div>
+            </form>
+        </section>
+
+        <!-- Duplicate id to create subtle DOM issues -->
+        <section class="card" style="margin-top:14px;" id="contact">
+            <h2>Office</h2>
+            <!-- Visible but hidden from screen readers -->
+            <div aria-hidden="true">
+                <p>We’re located in Madrid. Call us anytime.</p>
+                <a href="#">Phone directory</a>
+            </div>
+
+            <p class="muted">
+                A language switch appears here: العربية بدون تحديد لغة
+            </p>
+        </section>
+
+        <section class="card" style="margin-top:14px;">
+            <h2>Embedded content</h2>
+            <!-- iframe without title -->
+            <iframe width="100%" height="140" srcdoc="<p>Embedded content without a title attribute.</p>"></iframe>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div>
+                <a href="#">Here</a> · <a href="#">Here</a> · <a href="#">Here</a>
+            </div>
+            <div style="margin-top:6px;">© 2026 Acme Studio</div>
+        </div>
+    </footer>
+
+    <!-- Cookie banner appears late and pushes attention + creates CLS visually -->
+    <div class="cookie" id="cookie" role="region" aria-label="cookie">
+        <div class="row">
+            <div>
+                We use cookies to improve your experience.
+                <a href="#">Learn more</a>
+            </div>
+            <button id="acceptCookies">Accept</button>
+        </div>
+    </div>
+
+    <!-- BAD MODAL: no focus trap, no ESC, role incomplete -->
+    <div id="backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:60;">
+        <div role="dialog" aria-labelledby="modalTitle" aria-describedby="missingDesc"
+            style="width:420px; max-width:92vw; margin:10vh auto; background:#fff; border-radius:16px; padding:14px; border:1px solid #e5e7eb;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 id="modalTitle" style="margin:0;">Quick settings</h3>
+                <!-- Not a real button; mouse-only close -->
+                <span style="cursor:pointer; padding:6px 10px; border:1px solid #e5e7eb; border-radius:12px;"
+                    id="closeModalBtn">X</span>
+            </div>
+
+            <p class="muted" style="margin-top:10px;">
+                This modal looks fine, but it’s not accessible.
+            </p>
+
+            <!-- Input without label -->
+            <input placeholder="Search…" />
+
+            <div style="margin-top:12px; display:flex; gap:10px;">
+                <!-- Icon-only with empty accessible name -->
+                <button class="btn" aria-label="">✅</button>
+                <button class="btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === INTENTIONAL: make it "feel slow" and cause CLS ===
+        // 1) Keep an overlay for a bit (looks like loading).
+        // 2) Inject a promo bar at the top AFTER load (pushes layout -> CLS).
+        // 3) Inject a big hero image WITHOUT width/height AFTER delay (more CLS).
+        // 4) Show cookie banner late (attention shift + layout disruption perception).
+
+        const overlay = document.getElementById('loadingOverlay');
+        const toast = document.getElementById('toast');
+
+        // Non-critical assertive live region (bad)
+        setTimeout(() => toast.classList.add('show'), 800);
+
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 1800);
+
+        // CLS: Late top banner insertion
+        setTimeout(() => {
+            const banner = document.createElement('div');
+            banner.innerHTML = `
+        <div style="
+          background:#fef3c7;
+          border-bottom:1px solid #e5e7eb;
+          padding:10px 0;
+        ">
+          <div class="container" style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+            <div style="font-weight:800;">⚡ Limited offer: upgrade today</div>
+            <a href="#" style="font-weight:800;">Claim</a>
+          </div>
+        </div>
+      `;
+            // Insert above the header -> pushes everything down (CLS)
+            document.body.insertBefore(banner, document.body.firstChild);
+        }, 2200);
+
+        // CLS: Late hero media without reserved space or dimensions
+        setTimeout(() => {
+            const slot = document.getElementById('heroMediaSlot');
+            const img = document.createElement('img');
+
+            // Intentionally missing alt (informative image)
+            // Intentionally no width/height -> layout shifts when it loads
+            img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns='http://www.w3.org/2000/svg' width='900' height='520'>
+          <rect width='900' height='520' fill='#e5e7eb'/>
+          <text x='34' y='90' font-size='34' fill='#6b7280'>Late-loaded media (CLS)</text>
+          <text x='34' y='140' font-size='18' fill='#6b7280'>No alt + no dimensions reserved</text>
+          <rect x='34' y='190' width='832' height='280' fill='#f9fafb' stroke='#d1d5db'/>
+          <text x='54' y='245' font-size='16' fill='#9ca3af'>Text baked into image</text>
+        </svg>
+      `);
+
+            slot.appendChild(img);
+        }, 2600);
+
+        // Late cookie banner (not CLS by itself since fixed, but disruptive)
+        setTimeout(() => {
+            document.getElementById('cookie').style.display = 'block';
+        }, 3200);
+
+        // Modal: intentionally broken
+        const openModalBtn = document.getElementById('openModalBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const backdrop = document.getElementById('backdrop');
+
+        openModalBtn.addEventListener('click', () => {
+            backdrop.style.display = 'block';
+            // Intentionally no focus move / no focus trap
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            backdrop.style.display = 'none';
+            // Intentionally no focus return
+        });
+
+        // Cookie accept: intentionally does not manage focus or announcements
+        document.getElementById('acceptCookies').addEventListener('click', () => {
+            document.getElementById('cookie').style.display = 'none';
+        });
+    </script>
+
+    <!--
+    SPOILER: Some hidden-ish issues to hunt (not exhaustive)
+    - Focus outline removed globally
+    - Skip link points to #content (doesn't exist)
+    - Icon-only buttons with empty aria-label
+    - Div styled as button (mouse only)
+    - Bad aria: aria-live assertive for a tip, aria-checked="maybe", dialog missing aria-modal and focus management
+    - target="_blank" without safe notice behavior (and UX implications)
+    - Duplicate id="contact"
+    - Visible content hidden from SR via aria-hidden="true"
+    - Form labels mismatched / missing; placeholders used as labels
+    - Errors not connected via aria-describedby, not role=alert
+    - Table without proper headers/caption
+    - Visual order != DOM order (row-reverse)
+    - Language change not marked with lang
+    - Late injected banner & image cause CLS
+  -->
+</body>
+
+</html>
